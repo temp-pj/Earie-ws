@@ -25,7 +25,7 @@ func TestFullGameCycle(t *testing.T) {
 
 	game.StartRound(func() { })
 
-	correct := game.SubmitAnswer("외딴섬 로맨틱")
+	correct := game.SubmitAnswer("외딴섬로맨틱")
 
 	if !correct {
 		t.Fatal("라운드1 정답 판정 실패")
@@ -136,7 +136,7 @@ func TestEndRound_WithWinner(t *testing.T) {
 
 	game.StartRound(func() { })
 
-	correct := game.SubmitAnswer("외딴섬 로맨틱")
+	correct := game.SubmitAnswer("외딴섬로맨틱")
 
 	if !correct {
 		t.Error("답 비교 로직 문제있음")
@@ -201,7 +201,7 @@ func TestSubmitAnswer(t *testing.T) {
 
 	game.StartRound(func() { })
 
-	correct := game.SubmitAnswer("외딴섬 로맨틱")
+	correct := game.SubmitAnswer("외딴섬로맨틱")
 
 	if !correct {
 		t.Error("답 비교 로직 문제있음")
