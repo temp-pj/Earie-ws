@@ -19,16 +19,16 @@
 
 | ID | 맡는 범위 | 참조할 문서 섹션 | 이슈 |
 |---|---|---|---|
-| T0 | develop에서 `feature/real-catalog`를 만들고 `docs/specs/real-catalog/` 세 문서를 커밋. 상위 이슈와 T1~T6·H1·H2 하위 이슈 생성 | - | 생성 예정 |
-| H1 | AWS 콘솔에서 Elastic IP 할당·연결, 보안 그룹 TCP 8080 인바운드(0.0.0.0/0) 추가. EC2에 `/etc/earie/db.env`(권한 600) 작성. EC2 `uname -m`이 `x86_64`인지 확인. Elastic IP를 상위 이슈 댓글에 기록 | requirements 7(REQ-DEP-01, 03, 08) / design 7(`deploy/` 파일 내용) | 생성 예정 |
-| T1 | manifest 계약 정리: `ManifestSong`·`music.Song`에서 mbid·startTime 제거, 로더·테스트·fixture 수정, protocol.md v1.1, `store.go`·`cmd/populate` 삭제, AGENTS.md 수정, 통합 검증 문서의 지난 실패 안내 삭제 | requirements 7(REQ-CON-01~05, REQ-CLEAN-01), 12(DONE-03~05) / design 1, 7(protocol.md 문단, AGENTS.md 줄) | 생성 예정 |
-| T2 | `db/` 두 SQL 파일 작성 후 EC2에서 백업·칸 추가·곡 길이 적재 실행 | requirements 7(REQ-DUR-01~04), 9(EDGE-12), 12(DONE-01, 02) / design 5, 7(`db/` 파일 내용) | 생성 예정 |
-| T3 | 생성 도구 `internal/catalogbuild`, `cmd/catalogbuild`와 단위 테스트 | requirements 7(REQ-SRC, REQ-CLS, REQ-POOL, REQ-FILE-01~04·06, REQ-CHK-01~04), 8, 9, 11, 12(DONE-06~08) / design 2~4, 6~13 | 생성 예정 |
-| T4 | `deploy/` 파일 3개와 절차서, `cmd/wssmoke`, `.gitignore`에 `dist/` 추가 | requirements 7(REQ-DEP-02, 04, 07, REQ-SMOKE-01~02) / design 3, 4, 7(`cmd/wssmoke` 사용법, `deploy/` 파일 내용), 8(배포 확인 도구), 11 | 생성 예정 |
-| T5 | 운영: 생성 도구를 빌드해 EC2에 복사하고 `2026.11.1` 생성, 재현성 확인, 보고서 검사 확인 | requirements 7(REQ-FILE-02~06, REQ-CHK-01~04, REQ-DEP-05, 06), 10, 12(DONE-09, 10) / design 6(보고서 항목), 7(빌드 명령, EC2 배치) | 생성 예정 |
-| H2 | 보고서의 샘플 21곡을 링크로 직접 듣고 판정, 결과 수를 이슈에 기록 | requirements 7(REQ-CHK-05), 12(DONE-11) | 생성 예정 |
-| T6 | 운영: 서버를 빌드해 EC2에 배포, systemd 등록, 재부팅 확인, Mac에서 `wssmoke`, 품질 기준 측정 | requirements 7(REQ-DEP-02~07, REQ-SMOKE-01~02), 10, 12(DONE-12~14) / design 7(`deploy/` 파일 내용, 빌드 명령), 8(배포) | 생성 예정 |
-| T7 | `feature/real-catalog` → develop 최종 PR. 넘겨줄 것 기록 | requirements 4, 12(DONE-15) | 생성 예정 |
+| T0 | develop에서 `feature/real-catalog`를 만들고 `docs/specs/real-catalog/` 세 문서를 커밋. 상위 이슈와 T1~T6·H1·H2 하위 이슈 생성 | - | [#48](https://github.com/temp-pj/Earie-ws/issues/48) |
+| H1 | AWS 콘솔에서 Elastic IP 할당·연결, 보안 그룹 TCP 8080 인바운드(0.0.0.0/0) 추가. EC2에 `/etc/earie/db.env`(권한 600) 작성. EC2 `uname -m`이 `x86_64`인지 확인. Elastic IP를 상위 이슈 댓글에 기록 | requirements 7(REQ-DEP-01, 03, 08) / design 7(`deploy/` 파일 내용) | [#49](https://github.com/temp-pj/Earie-ws/issues/49) |
+| T1 | manifest 계약 정리: `ManifestSong`·`music.Song`에서 mbid·startTime 제거, 로더·테스트·fixture 수정, protocol.md v1.1, `store.go`·`cmd/populate` 삭제, AGENTS.md 수정, 통합 검증 문서의 지난 실패 안내 삭제 | requirements 7(REQ-CON-01~05, REQ-CLEAN-01), 12(DONE-03~05) / design 1, 7(protocol.md 문단, AGENTS.md 줄) | [#50](https://github.com/temp-pj/Earie-ws/issues/50) |
+| T2 | `db/` 두 SQL 파일 작성 후 EC2에서 백업·칸 추가·곡 길이 적재 실행 | requirements 7(REQ-DUR-01~04), 9(EDGE-12), 12(DONE-01, 02) / design 5, 7(`db/` 파일 내용) | [#51](https://github.com/temp-pj/Earie-ws/issues/51) |
+| T3 | 생성 도구 `internal/catalogbuild`, `cmd/catalogbuild`와 단위 테스트 | requirements 7(REQ-SRC, REQ-CLS, REQ-POOL, REQ-FILE-01~04·06, REQ-CHK-01~04), 8, 9, 11, 12(DONE-06~08) / design 2~4, 6~13 | [#52](https://github.com/temp-pj/Earie-ws/issues/52) |
+| T4 | `deploy/` 파일 3개와 절차서, `cmd/wssmoke`, `.gitignore`에 `dist/` 추가 | requirements 7(REQ-DEP-02, 04, 07, REQ-SMOKE-01~02) / design 3, 4, 7(`cmd/wssmoke` 사용법, `deploy/` 파일 내용), 8(배포 확인 도구), 11 | [#53](https://github.com/temp-pj/Earie-ws/issues/53) |
+| T5 | 운영: 생성 도구를 빌드해 EC2에 복사하고 `2026.11.1` 생성, 재현성 확인, 보고서 검사 확인 | requirements 7(REQ-FILE-02~06, REQ-CHK-01~04, REQ-DEP-05, 06), 10, 12(DONE-09, 10) / design 6(보고서 항목), 7(빌드 명령, EC2 배치) | [#54](https://github.com/temp-pj/Earie-ws/issues/54) |
+| H2 | 보고서의 샘플 21곡을 링크로 직접 듣고 판정, 결과 수를 이슈에 기록 | requirements 7(REQ-CHK-05), 12(DONE-11) | [#55](https://github.com/temp-pj/Earie-ws/issues/55) |
+| T6 | 운영: 서버를 빌드해 EC2에 배포, systemd 등록, 재부팅 확인, Mac에서 `wssmoke`, 품질 기준 측정 | requirements 7(REQ-DEP-02~07, REQ-SMOKE-01~02), 10, 12(DONE-12~14) / design 7(`deploy/` 파일 내용, 빌드 명령), 8(배포) | [#56](https://github.com/temp-pj/Earie-ws/issues/56) |
+| T7 | `feature/real-catalog` → develop 최종 PR. 넘겨줄 것 기록 | requirements 4, 12(DONE-15) | 상위 이슈에서 진행 |
 
 - 근거: T5·T6을 코드 작업과 떼어 놓은 이유는, 코드 PR은 되돌릴 수 있지만 EC2 생성·배포는 실제 환경을 바꾸므로 코드가 다 합쳐진 뒤 한 번에 하기 위해서다.
 
