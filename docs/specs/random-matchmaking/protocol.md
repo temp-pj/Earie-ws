@@ -1,4 +1,4 @@
-# 랜덤 매칭 WebSocket 계약 v1
+# 랜덤 매칭 WebSocket 계약 v1 (문서 v1.1)
 
 이 문서의 필드/순서가 서버 및 후속 클라이언트 구현 기준이다. 이번에는 Go 서버와 WebSocket 테스트 클라이언트만 구현한다. iOS 관련 문구는 미래 소비자 계약이며 이번 앱 구현 지시가 아니다. 실제 음악 분류 목록은 catalogVersion으로 고정된 데이터이며 프로토콜 enum을 임의로 늘리지 않는다.
 
@@ -43,8 +43,8 @@ decade YYYYs는 YYYY-01-01부터 YYYY+9-12-31까지다. all은 전 세계/전체
 | allowedRequests | Category[]; UI에서 선택 가능한 완전한 조합, any 포함 가능 |
 | pools | {category:Category,songIDs:string[]}[]; category에 any 없음, songIDs는 서로 다른 ISRC |
 
-풀은 동일 버전의 서버 song manifest에 연결된다. manifest는 ISRC를 key로 곡 조회에 필요한 MBID/title/artist/releaseDate/duration/startTime을 제공하며 각 ISRC가 실제 재생 가능한지 T10에서 확인한다. 정답/곡 목록은 iOS에 보내지 않는다. iOS 카탈로그 번들에는 pools의 각 원소를 {category:Category,songCount:integer>=10}로 바꾼 projection을 배포해 정답 풀 노출을 줄인다. version/decades/genres/allowedRequests는 동일하고 서버는 원본을 사용한다.
-manifest JSON 최상위는 {catalogVersion:string,songs:[...]}다. song 항목은 isrc:string(12자리 표준 ISRC, 대문자), mbid:UUID, title:string, artist:string, releaseDate:YYYY-MM-DD, duration:integer 초, startTime:integer 초다. title/artist는 비어 있지 않아야 하고 duration>=40, 0<=startTime<=duration-30을 만족한다. startTime은 기존 랜덤 시작점 구현에 제공하는 검수 가능한 기본값이며 게임은 기존 시작점 생성 방식을 유지한다. 각 ISRC는 한 번만 존재한다. 양쪽 카탈로그와 manifest의 catalogVersion/version은 일치해야 한다.
+풀은 동일 버전의 서버 song manifest에 연결된다. manifest는 ISRC를 key로 곡 조회에 필요한 title/artist/releaseDate/duration을 제공한다. 정답/곡 목록은 iOS에 보내지 않는다. iOS 카탈로그 번들에는 pools의 각 원소를 {category:Category,songCount:integer>=10}로 바꾼 projection을 배포해 정답 풀 노출을 줄인다. version/decades/genres/allowedRequests는 동일하고 서버는 원본을 사용한다.
+manifest JSON 최상위는 {catalogVersion:string,songs:[...]}다. song 항목은 isrc:string(12자리 표준 ISRC, 대문자), title:string, artist:string, releaseDate:YYYY-MM-DD, duration:integer 초다. title/artist는 비어 있지 않아야 하고 duration>=40을 만족한다. 다른 필드가 있으면 서버는 manifest를 거부한다. 게임 시작점은 서버가 duration으로 라운드마다 계산해 PRELOAD_SONG.startTime으로 보낸다. 각 ISRC는 한 번만 존재한다. 양쪽 카탈로그와 manifest의 catalogVersion/version은 일치해야 한다.
 각 pool은 완전한 category와 10개 이상 서로 다른 ISRC를 가지며 category가 같으면 중복 pool을 두지 않는다. 모든 songID가 manifest에 있어야 한다.
 allowedRequests는 해당 요청을 충족하는 10개 이상 ISRC의 유효 pool이 있을 때만 포함한다. 양쪽 요청을 결합한 Category에도 pool(10곡 이상)이 있어야 매칭 가능하다. 요청 단독 유효성과 쌍의 결합 유효성을 분리한다.
 UI: 기본은 전부 any. 선택 변경 후 allowedRequests에 존재하는 완전 조합만 허용한다. 다른 현재 선택을 자동 변경하지 않고 불가능한 후보를 비활성화한다. 전부 any조차 유효하지 않으면 매칭 비활성 및 이용 불가 표시.
@@ -113,3 +113,7 @@ START_GAME의 이전 category/trackCount/timeLimit 필드는 더 이상 사용�
 | 방 나가기 | LEAVE_ROOM → 참가 제거 → ROOM_LEFT |
 
 이 예시는 구조 검증용이다. 후속 클라이언트도 재사용할 공통 fixture 파일을 서버 T0에서 만들고 JSON 파싱 및 모든 필수 필드/잘못된 사례를 검사한다.
+
+## 변경 이력
+
+- v1.1 (2026-11-29): manifest 곡 항목에서 mbid와 startTime을 제거했다. 서버와 앱이 주고받는 메시지는 바뀌지 않았고 protocolVersion은 1 그대로다.

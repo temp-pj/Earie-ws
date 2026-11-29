@@ -8,8 +8,11 @@ Go 모듈은 temp-ws이며 go.mod는 Go 1.24.2를 지정한다. WebSocket 게임
 - internal/room: Hub, Room 이벤트 루프, 참가자/게임 조합.
 - internal/game: 라운드·정답·카드 등 게임 규칙.
 - internal/message: 메시지 봉투와 payload.
-- internal/music: 음악 조건·PostgreSQL 조회.
-- cmd/populate: 데이터 적재. 일반 구현 검증 목적으로 실행하지 않는다.
+- internal/music: 카탈로그 파일 로드·검증과 게임용 곡 타입. DB를 조회하지 않는다.
+- cmd/catalogbuild: gamedb를 읽어 카탈로그 파일 세트를 만드는 생성 도구. 실행에는 DATABASE_URL이 필요하다. 명세: docs/specs/real-catalog/.
+- cmd/wssmoke: 배포된 서버에 붙어 매칭과 PRELOAD_SONG을 확인하는 도구.
+- db/: gamedb 변경 SQL. deploy/: EC2 배포 파일과 절차서.
+- internal/catalogbuild: 생성 도구의 규칙. 서버 패키지에서 import하지 않는다.
 
 ## 작업 시작
 
@@ -40,8 +43,8 @@ Go 모듈은 temp-ws이며 go.mod는 Go 1.24.2를 지정한다. WebSocket 게임
 
 서버 실행에는 CATALOG_PATH(서버 catalog.json)와 SONG_MANIFEST_PATH(같은 버전 manifest)가 필요하다. DB와 DATABASE_URL은 필요 없다. 누락·오류면 서버가 시작하지 않으며 synthetic fixture로 자동 대체하지 않는다.
 run.sh는 .env가 있으면 읽고, 두 변수를 export해 go run ./cmd/server를 실행한다. 둘 중 하나라도 없으면 실행하지 않는다.
-DATABASE_URL은 cmd/populate처럼 DB를 직접 다루는 작업에만 쓴다.
-.env, DB 연결 문자열, 인증 정보와 음악 원본 데이터를 문서/로그/커밋에 노출하지 않는다. 실제 DB 수정이나 populate 실행은 해당 작업에 명시적으로 포함된 경우에만 한다.
+DATABASE_URL은 cmd/catalogbuild와 db/ 스크립트처럼 DB를 직접 다루는 작업에만 쓴다.
+.env, DB 연결 문자열, 인증 정보와 음악 원본 데이터를 문서/로그/커밋에 노출하지 않는다. 실제 DB 수정, 생성 도구 실행, EC2 배포는 해당 작업에 명시적으로 포함된 경우에만 한다.
 
 ## PR
 

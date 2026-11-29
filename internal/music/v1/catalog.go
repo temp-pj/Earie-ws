@@ -42,13 +42,12 @@ type Manifest struct {
 }
 
 // ReleaseDate is a YYYY-MM-DD string, not the legacy Song time.Time encoding.
-// ISRC is a 12-character uppercase standard ISRC; MBID is a canonical UUID.
+// ISRC is a 12-character uppercase standard ISRC. Duration is in seconds; the
+// game computes each round start point from it, so the manifest has no startTime.
 type ManifestSong struct {
 	ISRC        string `json:"isrc"`
-	MBID        string `json:"mbid"`
 	Title       string `json:"title"`
 	Artist      string `json:"artist"`
 	ReleaseDate string `json:"releaseDate"`
 	Duration    int    `json:"duration"`
-	StartTime   int    `json:"startTime"`
 }

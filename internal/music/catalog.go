@@ -11,7 +11,6 @@ import (
 	"slices"
 	"time"
 
-	"github.com/google/uuid"
 	"temp-ws/internal/matchmaking/criteria"
 	musicv1 "temp-ws/internal/music/v1"
 )
@@ -129,16 +128,12 @@ func validateManifestSong(song musicv1.ManifestSong) error {
 	if !catalogISRC.MatchString(song.ISRC) {
 		return errors.New("invalid ISRC")
 	}
-	id, err := uuid.Parse(song.MBID)
-	if err != nil || id.String() != song.MBID {
-		return errors.New("noncanonical MBID")
-	}
 	date, err := time.Parse(time.DateOnly, song.ReleaseDate)
 	if err != nil || date.Format(time.DateOnly) != song.ReleaseDate {
 		return errors.New("invalid releaseDate")
 	}
-	if song.Title == "" || song.Artist == "" || song.Duration < 40 || song.StartTime < 0 || song.StartTime > song.Duration-30 {
-		return errors.New("invalid song metadata or playback bounds")
+	if song.Title == "" || song.Artist == "" || song.Duration < 40 {
+		return errors.New("invalid song metadata")
 	}
 	return nil
 }
@@ -186,8 +181,8 @@ func (s *CatalogStore) HasPool(version string, resolved musicv1.Category) bool {
 }
 
 // FetchSongs selects exactly 10 distinct ISRCs from the fixed, versioned pool.
-// Returned values retain the manifest startTime; the game may continue using its
-// existing start-time generator. Sampling uses the concurrency-safe global RNG.
+// The game computes each start point from Duration. Sampling uses the
+// concurrency-safe global RNG.
 func (s *CatalogStore) FetchSongs(ctx context.Context, version string, resolved musicv1.Category) ([]musicv1.ManifestSong, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
