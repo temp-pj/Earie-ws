@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -90,7 +91,7 @@ func TestSyntheticCatalogThroughProductionLoader(t *testing.T) {
 			for _, id := range pool.SongIDs {
 				found = found || id == song.ISRC
 			}
-			if !found || song.Title == "" || song.MBID == "" {
+			if !found || song.Title == "" || song.Artist == "" || song.Duration == 0 {
 				t.Fatal("wrong pool or incomplete manifest song")
 			}
 		}
@@ -366,5 +367,68 @@ func TestCatalogReadAndJSONErrors(t *testing.T) {
 	}
 	if s, err := music.LoadCatalog(bytes.NewReader(fixture(t, "catalog.json")), brokenCatalogReader{}); !errors.Is(err, music.ErrInvalidCatalog) || s != nil {
 		t.Fatal("manifest read failure accepted")
+	}
+}
+
+// TestManifestSongFiveFields pins the v1.1 manifest song shape: exactly isrc,
+// title, artist, releaseDate and duration. The removed-field-* recipes in
+// catalog-invalid.json add the keys removed in v1.1 back to one song; the strict
+// loader must reject each as an unknown field.
+func TestManifestSongFiveFields(t *testing.T) {
+	var manifest struct {
+		Songs []map[string]json.RawMessage `json:"songs"`
+	}
+	if err := json.Unmarshal(fixture(t, "manifest.json"), &manifest); err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"artist", "duration", "isrc", "releaseDate", "title"}
+	for i, song := range manifest.Songs {
+		keys := make([]string, 0, len(song))
+		for key := range song {
+			keys = append(keys, key)
+		}
+		slices.Sort(keys)
+		if !slices.Equal(keys, want) {
+			t.Fatalf("song[%d] keys %v, want %v", i, keys, want)
+		}
+	}
+	if _, err := music.LoadCatalog(bytes.NewReader(fixture(t, "catalog.json")), bytes.NewReader(fixture(t, "manifest.json"))); err != nil {
+		t.Fatalf("five-field manifest rejected: %v", err)
+	}
+	var cases []struct {
+		Name, File, Op string
+		Path           []string
+		Value          json.RawMessage
+	}
+	if err := json.Unmarshal(fixture(t, "catalog-invalid.json"), &cases); err != nil {
+		t.Fatal(err)
+	}
+	var removed []string
+	for _, tc := range cases {
+		if !strings.HasPrefix(tc.Name, "removed-field-") {
+			continue
+		}
+		field := strings.TrimPrefix(tc.Name, "removed-field-")
+		if tc.File != "manifest.json" || tc.Op != "set" || !slices.Equal(tc.Path, []string{"songs", "0", field}) || slices.Contains(want, field) {
+			t.Fatalf("%s must add %s to songs[0]", tc.Name, field)
+		}
+		removed = append(removed, field)
+		t.Run(tc.Name, func(t *testing.T) {
+			var object, value any
+			if err := json.Unmarshal(fixture(t, "manifest.json"), &object); err != nil {
+				t.Fatal(err)
+			}
+			if err := json.Unmarshal(tc.Value, &value); err != nil {
+				t.Fatal(err)
+			}
+			mutateCatalog(t, object, tc.Path, tc.Op, value)
+			s, err := music.LoadCatalog(bytes.NewReader(fixture(t, "catalog.json")), bytes.NewReader(encode(t, object)))
+			if s != nil || !errors.Is(err, music.ErrInvalidCatalog) {
+				t.Fatalf("manifest with %s accepted: %v", field, err)
+			}
+		})
+	}
+	if len(removed) != 2 || !slices.Contains(removed, "startTime") {
+		t.Fatalf("removed-field recipes %v, want the two fields removed in v1.1", removed)
 	}
 }

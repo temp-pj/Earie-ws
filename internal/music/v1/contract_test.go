@@ -13,7 +13,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/uuid"
 	music "temp-ws/internal/music/v1"
 )
 
@@ -143,15 +142,11 @@ func auditBundle(files map[string][]byte) error {
 			return fmt.Errorf("invalid/duplicate ISRC")
 		}
 		songs[song.ISRC] = true
-		id, err := uuid.Parse(song.MBID)
-		if err != nil || id.String() != song.MBID {
-			return fmt.Errorf("noncanonical MBID")
-		}
 		date, err := time.Parse("2006-01-02", song.ReleaseDate)
 		if err != nil || date.Format("2006-01-02") != song.ReleaseDate {
 			return fmt.Errorf("invalid releaseDate")
 		}
-		if song.Title == "" || song.Artist == "" || song.Duration < 40 || song.StartTime < 0 || song.StartTime > song.Duration-30 {
+		if song.Title == "" || song.Artist == "" || song.Duration < 40 {
 			return fmt.Errorf("invalid manifest song values")
 		}
 	}

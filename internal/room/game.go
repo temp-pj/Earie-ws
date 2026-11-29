@@ -150,8 +150,8 @@ func (r *lifecycleRoom) startFinished(res startResult) bool {
 	return r.emit(started, r.preload())
 }
 
-// gameSongs requires 10 distinct ISRCs from the fixed pool. It keeps the
-// existing game start-time generator; manifest startTime is not substituted.
+// gameSongs requires 10 distinct ISRCs from the fixed pool. Start points come
+// from the existing game generator, which uses each song's Duration.
 func gameSongs(tracks []music.ManifestSong, err error) ([]gamemusic.Song, error) {
 	if err != nil {
 		return nil, err
@@ -167,7 +167,7 @@ func gameSongs(tracks []music.ManifestSong, err error) ([]gamemusic.Song, error)
 		}
 		seen[t.ISRC] = true
 		released, _ := time.Parse(time.DateOnly, t.ReleaseDate)
-		songs = append(songs, gamemusic.Song{MBID: t.MBID, Title: t.Title, ISRC: t.ISRC, Artist: t.Artist, ReleaseDate: released, Duration: t.Duration})
+		songs = append(songs, gamemusic.Song{Title: t.Title, ISRC: t.ISRC, Artist: t.Artist, ReleaseDate: released, Duration: t.Duration})
 	}
 	if len(songs) < music.TracksPerGame {
 		return nil, errNotEnoughSongs

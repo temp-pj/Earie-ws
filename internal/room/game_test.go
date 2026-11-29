@@ -125,7 +125,7 @@ func testSongs(n int) ([]music.ManifestSong, map[string]string) {
 	answers := make(map[string]string, n)
 	for i := range songs {
 		isrc := fmt.Sprintf("ZZTST26%05d", i+1)
-		songs[i] = music.ManifestSong{ISRC: isrc, MBID: fmt.Sprintf("00000000-0000-4000-8000-%012d", i+1), Title: fmt.Sprintf("Song %02d", i+1), Artist: "Synthetic", ReleaseDate: "2015-01-01", Duration: 200, StartTime: 10}
+		songs[i] = music.ManifestSong{ISRC: isrc, Title: fmt.Sprintf("Song %02d", i+1), Artist: "Synthetic", ReleaseDate: "2015-01-01", Duration: 200}
 		answers[isrc] = fmt.Sprintf("Song%02d", i+1)
 	}
 	return songs, answers

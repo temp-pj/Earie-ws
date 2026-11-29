@@ -19,7 +19,8 @@ wire v1과 `internal/music/v1`의 공통 Category·Catalog·Manifest 타입을 �
 5. 기존 방 충원은 `CanJoin(version, request, resolved)`로 확인한다. 방의 version을 전달한다.
    Room은 확정 Category를 변경하지 않는다.
 6. 게임 시작 작업은 `FetchSongs(ctx, version, resolved)`로 확정 pool의 서로 다른 ISRC
-   10개를 무작위 조회한다. 반환 타입은 `[]musicv1.ManifestSong`이며 기본 startTime도 보존한다.
+   10개를 무작위 조회한다. 반환 타입은 `[]musicv1.ManifestSong`이다. manifest에는 시작점이 없고
+   (protocol.md v1.1) 게임이 duration으로 라운드마다 시작점을 계산한다.
    기존 game의 Song 변환·시작점 생성과 Room 연결은 T7에서 수행한다.
 
 `criteria.MergeRequests`와 `criteria.CanJoin`은 공통 Category의 문법과 호환 관계만
