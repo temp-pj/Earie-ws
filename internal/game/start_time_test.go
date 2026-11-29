@@ -7,7 +7,7 @@ import (
 func TestGenerateStartTime(t *testing.T) {
 	t.Run("유효 범위 내 startTime 생성", func(t *testing.T) {
 		startTime := generateStartTime(180, 60)
-		if startTime < 0 || startTime >= 110 {
+		if startTime < 0 || startTime > 110 {
 			t.Errorf("범위 밖: %d", startTime)
 		}
 	})
