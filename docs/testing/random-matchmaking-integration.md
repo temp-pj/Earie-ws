@@ -70,5 +70,4 @@ socket 테스트는 wire 메시지만으로 판정하며 실제 goroutine·채�
 
 ## 알려진 사항
 
-- `internal/game`의 `TestFullGameCycle`, `TestEndRound_WithWinner`, `TestSubmitAnswer`, `TestGenerateStartTime`은 develop(`2de775a`)에서도 실패한다. 2026-06-27 정답 공백 처리(`3497b5e`)와 시작 시간 ms→초(`e539513`) 변경 후 테스트가 갱신되지 않았다. 게임 규칙 소유 범위라 T9에서 수정하지 않았다. 해결 전에는 `go test ./...`와 CI test 단계가 실패한다.
 - 이 하네스는 실제 음원 재생, iOS 클라이언트, 운영 카탈로그·DB를 검증하지 않는다. `/ws?protocolVersion=1`은 구 앱과 호환되지 않는다.

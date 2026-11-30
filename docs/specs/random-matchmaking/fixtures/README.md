@@ -6,12 +6,13 @@
 
 ## Synthetic 데이터 경계
 
-`test-v1`은 테스트 전용 버전이다. 모든 ISRC/MBID, 제목, 아티스트, 정답은 만든 값이며
+`test-v1`은 테스트 전용 버전이다. 모든 ISRC, 제목, 아티스트, 정답은 만든 값이며
 실제 음원 조회·재생 가능성·분류 적합성을 주장하지 않는다. `ZZTST26…`는 형식 검증용
 문자열이며 실제 할당된 ISRC가 아니다. `korean_ballad`와 `synthetic_pop`도 운영 선택지를
 확정하지 않는다. DB, 원본 음악 데이터, 비밀 파일을 사용하지 않았다.
 
-`catalog.json`은 서버 예시, `manifest.json`은 그 20개 가상 곡의 manifest,
+`catalog.json`은 서버 예시, `manifest.json`은 그 20개 가상 곡의 manifest(protocol.md v1.1의
+곡 항목 다섯 필드 isrc/title/artist/releaseDate/duration),
 `catalog-projection.json`은 곡 ID/정답을 제외한 공개 형식 예시다. projection 파일은
 계약 데이터일 뿐 iOS 앱/번들 구현이 아니다. `catalog-unavailable.json`은 빈 배열로
 이용 불가를 나타내는 예시다. 실제 출고 카탈로그와 실음원 검수는 별도 T10 작업이다.
@@ -31,7 +32,8 @@
   버전 길이/문자 제한에 대한 정상·오류 사례다.
 - `catalog-invalid.json`: `{name,file,path,op,value?}` 변형 레시피다. 원본 3개 파일을
   새로 읽은 뒤 지정 파일 하나에만 적용한다. 필수/null/타입, 중복, 버전 불일치,
-  manifest 참조, 10곡 미달, 날짜/길이/시작점, projection 정보 노출 사례를 포함한다.
+  manifest 참조, 10곡 미달, 날짜/길이, v1.1에서 없앤 곡 필드(`removed-field-*`),
+  projection 정보 노출 사례를 포함한다.
 
 저장소 루트에서 `go test ./internal/message/v1 ./internal/music/v1 ./internal/sessioncontract`로
 실행한다. 메시지 테스트는 실제 Decode/Encode API를 통과하며 모든 필수 객체 필드의
